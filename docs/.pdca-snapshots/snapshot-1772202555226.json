@@ -1,0 +1,394 @@
+{
+  "timestamp": "2026-02-27T14:29:15.224Z",
+  "reason": "compaction",
+  "status": {
+    "version": "2.0",
+    "lastUpdated": "2026-02-27T14:29:14.836Z",
+    "activeFeatures": [
+      "transition-effects",
+      "pipeline",
+      "영상제작자동화"
+    ],
+    "primaryFeature": "transition-effects",
+    "features": {
+      "transition-effects": {
+        "phase": "archived",
+        "phaseNumber": 7,
+        "matchRate": 100,
+        "iterationCount": 1,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-02-27T14:20:00.000Z",
+          "lastUpdated": "2026-02-27T14:35:00.000Z",
+          "archivedAt": "2026-02-27T14:40:00.000Z"
+        },
+        "archivedTo": "docs/archive/2026-02/transition-effects/"
+      },
+      "pipeline": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": 97.5,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-02-27T13:01:59.399Z",
+          "lastUpdated": "2026-02-27T14:28:15.176Z",
+          "archivedAt": "2026-02-27T14:15:00.000Z"
+        },
+        "archivedTo": "docs/archive/2026-02/pipeline/",
+        "lastFile": "/Users/cih7601hotmail.com/cursor_test/영상제작자동화/pipeline/step7_render.py"
+      },
+      "영상제작자동화": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-02-27T13:05:13.223Z",
+          "lastUpdated": "2026-02-27T14:29:14.836Z"
+        },
+        "lastFile": "/Users/cih7601hotmail.com/cursor_test/영상제작자동화/main.py"
+      }
+    },
+    "pipeline": {
+      "currentPhase": 1,
+      "level": "Dynamic",
+      "phaseHistory": []
+    },
+    "session": {
+      "startedAt": "2026-02-27T12:42:54.740Z",
+      "onboardingCompleted": false,
+      "lastActivity": "2026-02-27T14:29:14.836Z"
+    },
+    "history": [
+      {
+        "timestamp": "2026-02-27T13:01:59.399Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:02:14.761Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:02:35.297Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:02:59.273Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:03:20.185Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:03:37.113Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:03:57.574Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:04:18.485Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:04:47.001Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:05:13.223Z",
+        "feature": "영상제작자동화",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:21:48.074Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:21:54.773Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:21:55.769Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:21:57.260Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:22:38.488Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:22:45.152Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:22:46.851Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:22:48.210Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:25:53.991Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:26:39.382Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:27:13.964Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:29:40.133Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:29:56.982Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:33:37.270Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:40:03.192Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:46:26.788Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:46:40.554Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:46:52.289Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:46:57.078Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:47:11.527Z",
+        "feature": "영상제작자동화",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:47:22.349Z",
+        "feature": "영상제작자동화",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:47:27.200Z",
+        "feature": "영상제작자동화",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:47:35.805Z",
+        "feature": "영상제작자동화",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:47:43.248Z",
+        "feature": "영상제작자동화",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:57:19.590Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:57:54.866Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:58:16.033Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:58:48.665Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T13:59:30.625Z",
+        "feature": "영상제작자동화",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T14:13:28.495Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T14:14:13.656Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T14:14:24.047Z",
+        "feature": "영상제작자동화",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T14:14:35.114Z",
+        "feature": "영상제작자동화",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T14:14:42.929Z",
+        "feature": "영상제작자동화",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T14:14:49.683Z",
+        "feature": "영상제작자동화",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T14:14:57.364Z",
+        "feature": "영상제작자동화",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T14:15:03.442Z",
+        "feature": "영상제작자동화",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T14:15:08.784Z",
+        "feature": "영상제작자동화",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T14:18:15.242Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T14:25:59.374Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T14:26:40.869Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T14:27:08.830Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T14:28:15.176Z",
+        "feature": "pipeline",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-02-27T14:29:14.836Z",
+        "feature": "영상제작자동화",
+        "phase": "do",
+        "action": "updated"
+      }
+    ]
+  }
+}

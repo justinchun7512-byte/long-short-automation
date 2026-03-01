@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>영상 제작 자동화</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>영상 제작 자동화 파이프라인</h1>
+        <p class="subtitle">모든 옵션을 한 화면에서 설정하고 실행</p>
+    </header>
+
+    <main>
+        <!-- 섹션 1: 설정 폼 -->
+        <section id="section-form">
+            <form id="pipeline-form" enctype="multipart/form-data">
+
+                <!-- 콘텐츠 소스 -->
+                <div class="card">
+                    <h2>콘텐츠 소스</h2>
+                    <div class="toggle-group">
+                        <label class="toggle-label">
+                            <input type="radio" name="source_type" value="ai" checked>
+                            <span>AI 대본 생성</span>
+                        </label>
+                        <label class="toggle-label">
+                            <input type="radio" name="source_type" value="file">
+                            <span>파일 업로드</span>
+                        </label>
+                    </div>
+
+                    <div id="source-ai" class="source-panel">
+                        <div class="form-group">
+                            <label for="topic">주제 / 키워드</label>
+                            <input type="text" id="topic" name="topic" placeholder="예: 우주 탐사의 역사">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="script_length">대본 길이</label>
+                                <select id="script_length" name="script_length">
+                                    <option value="short">짧게 (~300자)</option>
+                                    <option value="medium" selected>보통 (~800자)</option>
+                                    <option value="long">길게 (~1500자)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="script_tone">톤</label>
+                                <select id="script_tone" name="script_tone">
+                                    <option value="formal">격식체</option>
+                                    <option value="casual">구어체</option>
+                                    <option value="storytelling" selected>스토리텔링</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="source-file" class="source-panel" style="display:none;">
+                        <div class="form-group">
+                            <label for="script_file">대본 파일 (.txt)</label>
+                            <input type="file" id="script_file" name="script_file" accept=".txt">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 영상 설정 -->
+                <div class="card">
+                    <h2>영상 설정</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="aspect_ratio">화면 비율</label>
+                            <select id="aspect_ratio" name="aspect_ratio">
+                                <option value="16:9" selected>16:9 (가로)</option>
+                                <option value="9:16">9:16 (세로/숏폼)</option>
+                                <option value="1:1">1:1 (정사각형)</option>
+                                <option value="4:3">4:3 (클래식)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mood">분위기</label>
+                            <select id="mood" name="mood">
+                                <option value="cinematic" selected>Cinematic</option>
+                                <option value="bright">Bright</option>
+                                <option value="dark">Dark</option>
+                                <option value="warm">Warm</option>
+                                <option value="cold">Cold</option>
+                                <option value="dreamy">Dreamy</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="style">화풍</label>
+                            <select id="style" name="style">
+                                <option value="photorealistic" selected>Photorealistic</option>
+                                <option value="watercolor">Watercolor</option>
+                                <option value="anime">Anime</option>
+                                <option value="3d-render">3D Render</option>
+                                <option value="oil-painting">Oil Painting</option>
+                                <option value="pixel-art">Pixel Art</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>배경 소스</label>
+                            <div class="toggle-group">
+                                <label class="toggle-label">
+                                    <input type="radio" name="bg_source" value="ai_image" checked>
+                                    <span>AI 이미지</span>
+                                </label>
+                                <label class="toggle-label">
+                                    <input type="radio" name="bg_source" value="pexels_video">
+                                    <span>Pexels 스톡 영상</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="duration">목표 길이 (초, 0=자동)</label>
+                            <input type="number" id="duration" name="duration" value="0" min="0" max="600">
+                        </div>
+                        <div class="form-group">
+                            <label for="character_file">캐릭터 참조 이미지</label>
+                            <input type="file" id="character_file" name="character_file" accept="image/*">
+                        </div>
+                    </div>
+                    <div class="form-row" id="character-mode-row">
+                        <div class="form-group">
+                            <label>캐릭터 모드</label>
+                            <div class="toggle-group">
+                                <label class="toggle-label">
+                                    <input type="radio" name="character_mode" value="integrated" checked>
+                                    <span>통합 (Integrated)</span>
+                                </label>
+                                <label class="toggle-label">
+                                    <input type="radio" name="character_mode" value="pip">
+                                    <span>PIP 오버레이</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group" id="pip-position-group" style="display:none;">
+                            <label for="pip_position">PIP 위치</label>
+                            <select id="pip_position" name="pip_position">
+                                <option value="top-left">좌측 상단</option>
+                                <option value="top-center">중앙 상단</option>
+                                <option value="top-right" selected>우측 상단</option>
+                                <option value="bottom-left">좌측 하단</option>
+                                <option value="bottom-center">중앙 하단</option>
+                                <option value="bottom-right">우측 하단</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 오디오 설정 -->
+                <div class="card">
+                    <h2>오디오 설정</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="speed">음성 속도: <span id="speed-val">자동</span></label>
+                            <input type="range" id="speed" name="speed" min="0" max="2" step="0.1" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="bgm">BGM</label>
+                            <select id="bgm" name="bgm">
+                                <option value="" selected>없음</option>
+                                <option value="auto">자동 (분위기 기반)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bgm_volume">BGM 볼륨: <span id="bgm-vol-val">0.15</span></label>
+                            <input type="range" id="bgm_volume" name="bgm_volume" min="0" max="1" step="0.05" value="0.15">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>음성 모드</label>
+                            <div class="toggle-group">
+                                <label class="toggle-label">
+                                    <input type="radio" name="voice_mode" value="single" checked>
+                                    <span>기본 음성</span>
+                                </label>
+                                <label class="toggle-label">
+                                    <input type="radio" name="voice_mode" value="multi">
+                                    <span>멀티 음성</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group" id="single-voice-row">
+                            <label for="voice_name">음성 선택</label>
+                            <select id="voice_name" name="voice_name">
+                                <option value="ko-KR-Chirp3-HD-Charon" selected>Charon (내레이터)</option>
+                                <option value="ko-KR-Neural2-C">Neural2-C (남성)</option>
+                                <option value="ko-KR-Neural2-A">Neural2-A (여성)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 효과 설정 -->
+                <div class="card">
+                    <h2>효과 설정</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="transition">장면 전환</label>
+                            <select id="transition" name="transition">
+                                <option value="none" selected>없음</option>
+                                <option value="fade">Fade</option>
+                                <option value="dissolve">Dissolve</option>
+                                <option value="slide-left">Slide Left</option>
+                                <option value="slide-right">Slide Right</option>
+                                <option value="wipe-left">Wipe Left</option>
+                                <option value="wipe-right">Wipe Right</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="transition_duration">전환 시간 (초)</label>
+                            <input type="number" id="transition_duration" name="transition_duration"
+                                   value="0.5" min="0.3" max="2.0" step="0.1">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" id="ken_burns" name="ken_burns">
+                                Ken Burns 효과
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label for="ken_burns_mode">Ken Burns 모드</label>
+                            <select id="ken_burns_mode" name="ken_burns_mode">
+                                <option value="random" selected>Random</option>
+                                <option value="zoom-in">Zoom In</option>
+                                <option value="zoom-out">Zoom Out</option>
+                                <option value="pan-left">Pan Left</option>
+                                <option value="pan-right">Pan Right</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 자막 설정 -->
+                <div class="card">
+                    <h2>자막 설정</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sub_font">폰트</label>
+                            <input type="text" id="sub_font" name="sub_font" value="AppleSDGothicNeo">
+                        </div>
+                        <div class="form-group">
+                            <label for="sub_size">크기</label>
+                            <input type="number" id="sub_size" name="sub_size" value="24" min="12" max="72">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sub_color">색상</label>
+                            <input type="color" id="sub_color" name="sub_color" value="#FFFFFF">
+                        </div>
+                        <div class="form-group">
+                            <label for="sub_position">위치</label>
+                            <select id="sub_position" name="sub_position">
+                                <option value="bottom" selected>하단</option>
+                                <option value="top">상단</option>
+                                <option value="center">중앙</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="sub_bg">배경색</label>
+                            <input type="text" id="sub_bg" name="sub_bg" value="#00000080"
+                                   placeholder="#RRGGBBAA">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 추가 옵션 -->
+                <div class="card">
+                    <h2>추가 옵션</h2>
+                    <div class="form-row">
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" id="thumbnail" name="thumbnail">
+                                썸네일 자동 생성
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="intro_title">인트로 타이틀</label>
+                            <input type="text" id="intro_title" name="intro_title"
+                                   placeholder="예: AI의 미래">
+                        </div>
+                        <div class="form-group">
+                            <label for="outro_text">아웃트로 텍스트</label>
+                            <input type="text" id="outro_text" name="outro_text"
+                                   placeholder="예: 시청해 주셔서 감사합니다">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="btn-prepare" class="btn-primary">
+                        대본 준비
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 섹션 1.5: 대본 리뷰 -->
+        <section id="section-review" style="display:none;">
+            <div class="card">
+                <h2>대본 확인 및 수정</h2>
+                <p class="review-info">
+                    아래 대본을 확인하고 필요시 수정한 후 파이프라인을 시작하세요.
+                    <span id="review-char-count" class="stat"></span>
+                </p>
+                <textarea id="script-editor" rows="16" placeholder="대본 내용이 여기에 표시됩니다..."></textarea>
+                <div id="review-char-live" class="char-counter"></div>
+            </div>
+            <div class="form-actions">
+                <button id="btn-back-to-form" class="btn-secondary" type="button">설정으로 돌아가기</button>
+                <button id="btn-start-pipeline" class="btn-primary" type="button">파이프라인 시작</button>
+            </div>
+        </section>
+
+        <!-- 섹션 2: 진행률 -->
+        <section id="section-progress" style="display:none;">
+            <div class="card">
+                <h2>파이프라인 진행 상황</h2>
+                <div id="steps-container">
+                    <div class="step-item" data-step="1">
+                        <div class="step-header">
+                            <span class="step-badge">1</span>
+                            <span class="step-name">대본 입력 & 정규화</span>
+                            <span class="step-status">대기</span>
+                        </div>
+                        <div class="step-bar"><div class="step-bar-fill"></div></div>
+                    </div>
+                    <div class="step-item" data-step="2">
+                        <div class="step-header">
+                            <span class="step-badge">2</span>
+                            <span class="step-name">대본 분할</span>
+                            <span class="step-status">대기</span>
+                        </div>
+                        <div class="step-bar"><div class="step-bar-fill"></div></div>
+                    </div>
+                    <div class="step-item" data-step="3">
+                        <div class="step-header">
+                            <span class="step-badge">3</span>
+                            <span class="step-name">이미지 프롬프트 생성</span>
+                            <span class="step-status">대기</span>
+                        </div>
+                        <div class="step-bar"><div class="step-bar-fill"></div></div>
+                    </div>
+                    <div class="step-item" data-step="4">
+                        <div class="step-header">
+                            <span class="step-badge">4</span>
+                            <span class="step-name">이미지 생성</span>
+                            <span class="step-status">대기</span>
+                        </div>
+                        <div class="step-bar"><div class="step-bar-fill"></div></div>
+                    </div>
+                    <div class="step-item" data-step="5">
+                        <div class="step-header">
+                            <span class="step-badge">5</span>
+                            <span class="step-name">TTS 음성 생성</span>
+                            <span class="step-status">대기</span>
+                        </div>
+                        <div class="step-bar"><div class="step-bar-fill"></div></div>
+                    </div>
+                    <div class="step-item" data-step="6">
+                        <div class="step-header">
+                            <span class="step-badge">6</span>
+                            <span class="step-name">자막 생성</span>
+                            <span class="step-status">대기</span>
+                        </div>
+                        <div class="step-bar"><div class="step-bar-fill"></div></div>
+                    </div>
+                    <div class="step-item" data-step="7">
+                        <div class="step-header">
+                            <span class="step-badge">7</span>
+                            <span class="step-name">MP4 렌더링</span>
+                            <span class="step-status">대기</span>
+                        </div>
+                        <div class="step-bar"><div class="step-bar-fill"></div></div>
+                    </div>
+                    <div class="step-item" data-step="8">
+                        <div class="step-header">
+                            <span class="step-badge">8</span>
+                            <span class="step-name">썸네일 생성</span>
+                            <span class="step-status">대기</span>
+                        </div>
+                        <div class="step-bar"><div class="step-bar-fill"></div></div>
+                    </div>
+                </div>
+                <div id="estimate-bar">
+                    <span id="elapsed-time">경과: 0:00</span>
+                    <span id="remaining-time">예상 남은 시간: 계산 중...</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>실시간 로그</h2>
+                <div id="log-container">
+                    <pre id="log-output"></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- 섹션 3: 결과 -->
+        <section id="section-result" style="display:none;">
+            <div class="card">
+                <h2>완료!</h2>
+                <div id="result-summary"></div>
+            </div>
+
+            <div class="card" id="video-card" style="display:none;">
+                <h2>영상 미리보기</h2>
+                <video id="video-player" controls></video>
+                <div class="result-actions">
+                    <a id="download-video" class="btn-primary" download>영상 다운로드</a>
+                    <a id="download-thumb" class="btn-secondary" download style="display:none;">썸네일 다운로드</a>
+                </div>
+            </div>
+
+            <div class="card" id="thumb-card" style="display:none;">
+                <h2>썸네일</h2>
+                <img id="thumb-preview" alt="썸네일">
+            </div>
+
+            <div class="form-actions">
+                <button id="btn-back" class="btn-secondary" type="button">새 작업 시작</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
