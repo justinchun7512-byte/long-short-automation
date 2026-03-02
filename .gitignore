@@ -5,3 +5,19 @@ input/test_*
 __pycache__/
 *.pyc
 .DS_Store
+settings.json
+.launch.log
+
+# Electron
+electron/node_modules/
+electron/build/
+electron/dist/
+
+# macOS app bundles & distribution
+영상제작자동화.app/
+영상제작자동화.zip
+
+# bkit internal
+.bkit/
+docs/.bkit-memory.json
+docs/.pdca-status.json

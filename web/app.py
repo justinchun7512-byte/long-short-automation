@@ -12,6 +12,8 @@
 from __future__ import annotations
 
 import json
+import os
+import signal
 import time
 import uuid
 from pathlib import Path
@@ -21,6 +23,15 @@ from flask import Flask, Response, jsonify, render_template, request, send_from_
 
 from pipeline.config import INPUT_DIR, OUTPUT_DIR
 from web.runner import get_job, is_running, prepare_script, start_pipeline
+from web.settings_manager import (
+    get_api_key,
+    get_settings_status,
+    load_settings,
+    mask_key,
+    save_settings,
+    REQUIRED_KEYS,
+    OPTIONAL_KEYS,
+)
 
 app = Flask(
     __name__,
@@ -190,6 +201,44 @@ def api_result(job_id: str):
         "thumbnail_file": job.get("thumbnail_file"),
         "error": job.get("error"),
     })
+
+
+@app.route("/api/settings", methods=["GET"])
+def api_settings_get():
+    """현재 설정 조회 (키값 마스킹)."""
+    all_keys = REQUIRED_KEYS + OPTIONAL_KEYS
+    result = {}
+    for key in all_keys:
+        val = get_api_key(key)
+        result[key] = mask_key(val) if val else ""
+    return jsonify(result)
+
+
+@app.route("/api/settings", methods=["POST"])
+def api_settings_save():
+    """설정 저장."""
+    data = request.get_json(silent=True) or {}
+    # 마스킹된 값(변경 안 한 필드)은 저장하지 않음
+    clean = {}
+    for key in REQUIRED_KEYS + OPTIONAL_KEYS:
+        val = data.get(key, "")
+        if val and not val.startswith("*"):
+            clean[key] = val.strip()
+    save_settings(clean)
+    return jsonify({"ok": True})
+
+
+@app.route("/api/settings/status")
+def api_settings_status():
+    """필수 키 설정 여부 확인."""
+    return jsonify(get_settings_status())
+
+
+@app.route("/api/shutdown", methods=["POST"])
+def api_shutdown():
+    """앱 종료."""
+    os.kill(os.getpid(), signal.SIGTERM)
+    return jsonify({"ok": True})
 
 
 @app.route("/output/<path:filepath>")

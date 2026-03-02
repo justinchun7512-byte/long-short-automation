@@ -1,0 +1,51 @@
+{
+  "name": "video-automation",
+  "version": "1.0.0",
+  "description": "영상 제작 자동화 데스크톱 앱",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.video-automation.app",
+    "productName": "영상제작자동화",
+    "mac": {
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.video",
+      "target": "dmg"
+    },
+    "extraResources": [
+      {
+        "from": "../web",
+        "to": "web"
+      },
+      {
+        "from": "../pipeline",
+        "to": "pipeline"
+      },
+      {
+        "from": "../run_web.py",
+        "to": "run_web.py"
+      },
+      {
+        "from": "../requirements.txt",
+        "to": "requirements.txt"
+      },
+      {
+        "from": "../input/bgm",
+        "to": "input/bgm",
+        "filter": ["**/*"]
+      }
+    ],
+    "files": [
+      "main.js",
+      "preload.js",
+      "setup.html"
+    ]
+  }
+}

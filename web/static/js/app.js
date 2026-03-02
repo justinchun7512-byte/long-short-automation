@@ -7,6 +7,80 @@
 (function () {
     "use strict";
 
+    // ====== Shutdown ======
+    var btnShutdown = document.getElementById("btn-shutdown");
+    btnShutdown.addEventListener("click", function () {
+        if (!confirm("앱을 종료하시겠습니까?")) return;
+        fetch("/api/shutdown", { method: "POST" }).catch(function () {});
+        document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;color:#8b8fa3;font-size:1.1rem;">앱이 종료되었습니다. 이 탭을 닫아주세요.</div>';
+    });
+
+    // ====== Settings Modal ======
+    var settingsModal = document.getElementById("settings-modal");
+    var btnSettings = document.getElementById("btn-settings");
+    var btnSettingsClose = document.getElementById("btn-settings-close");
+    var btnSettingsSave = document.getElementById("btn-settings-save");
+    var setGeminiKey = document.getElementById("set-gemini-key");
+    var setPexelsKey = document.getElementById("set-pexels-key");
+    var setGcloudPath = document.getElementById("set-gcloud-path");
+
+    function openSettingsModal() {
+        fetch("/api/settings")
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+                setGeminiKey.value = data.GEMINI_API_KEY || "";
+                setPexelsKey.value = data.PEXELS_API_KEY || "";
+                setGcloudPath.value = data.GOOGLE_APPLICATION_CREDENTIALS || "";
+                settingsModal.style.display = "";
+            });
+    }
+
+    function closeSettingsModal() {
+        settingsModal.style.display = "none";
+    }
+
+    btnSettings.addEventListener("click", openSettingsModal);
+    btnSettingsClose.addEventListener("click", closeSettingsModal);
+    settingsModal.addEventListener("click", function (e) {
+        if (e.target === settingsModal) closeSettingsModal();
+    });
+
+    btnSettingsSave.addEventListener("click", function () {
+        btnSettingsSave.disabled = true;
+        btnSettingsSave.textContent = "저장 중...";
+        var payload = {
+            GEMINI_API_KEY: setGeminiKey.value.trim(),
+            PEXELS_API_KEY: setPexelsKey.value.trim(),
+            GOOGLE_APPLICATION_CREDENTIALS: setGcloudPath.value.trim()
+        };
+        fetch("/api/settings", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        })
+            .then(function (r) { return r.json(); })
+            .then(function () {
+                closeSettingsModal();
+            })
+            .catch(function (err) {
+                alert("설정 저장 실패: " + err.message);
+            })
+            .finally(function () {
+                btnSettingsSave.disabled = false;
+                btnSettingsSave.textContent = "저장";
+            });
+    });
+
+    // 첫 실행 시 필수 키 미설정이면 자동으로 설정 모달 표시
+    fetch("/api/settings/status")
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+            if (!data.all_required_set) {
+                openSettingsModal();
+            }
+        })
+        .catch(function () {});
+
     // DOM refs — sections
     var sectionForm = document.getElementById("section-form");
     var sectionReview = document.getElementById("section-review");

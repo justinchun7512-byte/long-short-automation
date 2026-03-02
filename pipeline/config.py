@@ -3,14 +3,20 @@ from pathlib import Path
 from dotenv import load_dotenv
 from google import genai
 
+from web.settings_manager import get_api_key
+
 load_dotenv()
 
-# API Keys
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-PEXELS_API_KEY = os.getenv("PEXELS_API_KEY", "")
+# API Keys — settings.json 우선, .env 폴백
+GEMINI_API_KEY = get_api_key("GEMINI_API_KEY")
+PEXELS_API_KEY = get_api_key("PEXELS_API_KEY")
 
-# Directories
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+# Directories — 패키지 모드에서는 쓰기 가능 경로 사용
+_data_dir = os.environ.get("VIDEO_APP_DATA_DIR")
+if _data_dir:
+    PROJECT_ROOT = Path(_data_dir)
+else:
+    PROJECT_ROOT = Path(__file__).resolve().parent.parent
 INPUT_DIR = PROJECT_ROOT / "input"
 OUTPUT_DIR = PROJECT_ROOT / "output"
 IMAGES_DIR = OUTPUT_DIR / "images"
@@ -139,6 +145,7 @@ KOREAN_SYLLABLES_PER_MINUTE = 350
 
 
 def get_gemini_client() -> genai.Client:
-    if not GEMINI_API_KEY:
-        raise ValueError("GEMINI_API_KEY가 .env에 설정되지 않았습니다.")
-    return genai.Client(api_key=GEMINI_API_KEY)
+    key = get_api_key("GEMINI_API_KEY")
+    if not key:
+        raise ValueError("GEMINI_API_KEY가 설정되지 않았습니다. 설정 페이지에서 입력하세요.")
+    return genai.Client(api_key=key)
