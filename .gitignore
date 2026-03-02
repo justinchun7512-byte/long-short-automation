@@ -1,4 +1,5 @@
 .env
+auto_long_form.json
 output/
 input/uploads/
 input/test_*
